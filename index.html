@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anamur Sofrası | Mersin'in Toros ve Akdeniz Mutfağı</title>
+    <meta
+      name="description"
+      content="Anamur ve Mersin'in yerel mutfağı: Gölevez yemeği, odun ateşinde sacda sıkma ve börek, tahinli yer fıstıklı batırık, coğrafi işaretli Anamur muzu ve çıtır samsıra tatlısı."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stage-loader" class="stage-loader" aria-hidden="true">
+      <div class="loader-mark">Anamur Sofrası</div>
+    </div>
+
+    <!-- Corner chrome: completely hidden & inert at p=0, revealed once scrolling starts -->
+    <header id="corner-header" class="corner-header is-hidden" inert>
+      <a
+        href="#top"
+        id="brand-home"
+        class="brand-wordmark"
+        data-qa-label="brand: Anamur Sofrası"
+        >Anamur Sofrası</a
+      >
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-header btn-header-ghost"
+          data-open-dialog="dialog-harvest"
+          data-qa-label="nav: Hasat Takvimi"
+        >
+          Hasat Takvimi
+        </button>
+        <button
+          type="button"
+          class="btn-header btn-header-solid"
+          data-open-dialog="dialog-recipes"
+          data-recipe-tab="golevez"
+          data-qa-label="nav: Tarif Defteri"
+        >
+          Tarif Defteri
+        </button>
+      </div>
+    </header>
+
+    <!-- Scroll-height spacer driving pure reversible progress p in [0..1] -->
+    <div id="top" class="scroll-track" aria-hidden="true"></div>
+
+    <!-- Fixed 16:9 multi-plane 2.5D stage -->
+    <main id="stage" class="stage" aria-label="Anamur yöresel mutfak yolculuğu">
+      <div id="frame-stack" class="frame-stack">
+        <!-- SCENE 1: OPENING COVER (Monumental Z-sandwiched ANAMUR title) -->
+        <section
+          class="scene scene-cover"
+          data-scene="0"
+          aria-label="Anamur Sofrası açılış"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s1-scene.webp"
+            alt="Anamur'un teraslı muz bahçeleri, Akdeniz ve Mamure Kalesi manzarası"
+            fetchpriority="high"
+          />
+
+          <!-- Z-sandwiched monumental cover title (behind s1-mid banana palm & s1-near fronds!) -->
+          <div class="cover-title-layer" data-depth="title">
+            <h1 class="cover-title" data-qa-label="cover-title: ANAMUR">ANAMUR</h1>
+          </div>
+
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s1-mid.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-left"
+            src="assets/layers/s1-near-left.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-right"
+            src="assets/layers/s1-near-right.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+          />
+        </section>
+
+        <!-- SCENE 2: GÖLEVEZ YEMEĞİ (Left dark shaded courtyard pocket) -->
+        <section
+          class="scene scene-dish"
+          data-scene="1"
+          aria-label="Gölevez Yemeği"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s2-scene.webp"
+            alt="Kalaylı bakır tencerede kuzu etli, nohutlu ve limonlu Anamur gölevez yemeği ve köy ekmeği"
+          />
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s2-mid.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near layer-soft-dof"
+            data-depth="near-right"
+            src="assets/layers/s2-near.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </section>
+
+        <!-- SCENE 3: SACDA SIKMA VE BÖREK (Right dark walnut hearth alcove pocket) -->
+        <section
+          class="scene scene-dish"
+          data-scene="2"
+          aria-label="Sacda Sıkma ve Börek"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s3-scene.webp"
+            alt="Odun ateşinde demir sacda pişen yufka, altın rengi sac böreği ve çökelekli Anamur sıkması"
+          />
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s3-mid.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-left"
+            src="assets/layers/s3-near.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </section>
+
+        <!-- SCENE 4: BATIRIK (Bright sunlit pale limestone centered pocket, deep marine ink) -->
+        <section
+          class="scene scene-dish"
+          data-scene="3"
+          aria-label="Batırık"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s4-scene.webp"
+            alt="Güneşli taş terasta toprak kapta domatesli, yer fıstıklı, tahinli ve taze lahanalı Anamur batırığı"
+          />
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s4-mid.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-left"
+            src="assets/layers/s4-near-left.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-right"
+            src="assets/layers/s4-near-right.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </section>
+
+        <!-- SCENE 5: ANAMUR MUZU VE SAMSIRA TATLISI (Left emerald banana-grove shade pocket) -->
+        <section
+          class="scene scene-dish"
+          data-scene="4"
+          aria-label="Anamur Muzu ve Samsıra Tatlısı"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s5-scene.webp"
+            alt="Anamur muz bahçesinde zeytin ağacı masada taze Anamur muzu, pirinç tepside susamlı Samsıra tatlısı ve harnup pekmezi"
+          />
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s5-mid.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near layer-soft-dof"
+            data-depth="near-right"
+            src="assets/layers/s5-near.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </section>
+
+        <!-- SCENE 6: CLOSING FINALE (Twilight Akdeniz shoreline sofra) -->
+        <section
+          class="scene scene-finale"
+          data-scene="5"
+          aria-label="Anamur kıyı sofrası final"
+        >
+          <img
+            class="layer layer-scene"
+            data-depth="scene"
+            src="assets/layers/s6-scene.webp"
+            alt="Gün batımı sonrası Anamur sahilinde fenerlerle aydınlanan yöresel akşam sofrası"
+          />
+          <img
+            class="layer layer-mid"
+            data-depth="mid"
+            src="assets/layers/s6-mid.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-left"
+            src="assets/layers/s6-near-left.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            class="layer layer-near"
+            data-depth="near-right"
+            src="assets/layers/s6-near-right.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </section>
+
+        <!-- FIVE ONE-WAY PHYSICAL TRANSITION WIPES (Solid opaque spines, zero ghosting) -->
+        <img
+          id="wipe-1"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-1-stone-pier.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="wipe-2"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-2-wood-ledge.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="wipe-3-left"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-3-shutter-left.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="wipe-3-right"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-3-shutter-right.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="wipe-4"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-4-limestone-col.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="wipe-5"
+          class="layer wipe-layer"
+          src="assets/layers/wipe-5-twilight-beam.webp"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+
+      <!-- Viewport-locked copy stage (exact 100vw x 100dvh on desktop & 390x844 mobile) -->
+      <div id="copy-stage" class="copy-stage">
+        <div class="copy-layer cover-copy-wrap" data-copy-scene="0">
+          <p class="cover-subtitle" data-qa-label="cover-subtitle">
+            Torosların eteğinden Akdeniz kıyısına, mevsimle pişen dört Anamur lezzeti.
+          </p>
+        </div>
+
+        <div class="copy-layer copy-left theme-light" data-copy-scene="1">
+          <div class="copy-block">
+            <h2 class="beat-heading">Akdeniz güneşiyle yumuşayan nadir gölevez</h2>
+            <p class="beat-body">
+              Türkiye'de yalnızca Anamur ve Bozyazı'nın ılık kıyı ikliminde yetişen gölevez, kuzu eti ve nohutla ağır ateşte pişer. Ocağı kapatmaya yakın sıkılan taze bahçe limonu yemeğe parlak bir ekşilik ve ipeksi bir kıvam verir.
+            </p>
+            <button
+              type="button"
+              class="btn-cta btn-cta-gold"
+              data-open-dialog="dialog-recipes"
+              data-recipe-tab="golevez"
+            >
+              Gölevez tarifini gör
+            </button>
+          </div>
+        </div>
+
+        <div class="copy-layer copy-right theme-light" data-copy-scene="2">
+          <div class="copy-block">
+            <h2 class="beat-heading">Odun ateşinde açılan sıcak sıkma ve börek</h2>
+            <p class="beat-body">
+              İncecik açılan hamur kızgın demir sacda saniyeler içinde kabarıp hafifçe beneklenir. İçine köy tereyağı, taze çökelek ve yeşil soğan sarılarak köpüklü yayık ayranıyla sıcak sıcak yenir.
+            </p>
+            <button
+              type="button"
+              class="btn-cta btn-cta-gold"
+              data-open-dialog="dialog-recipes"
+              data-recipe-tab="sikma"
+            >
+              Sıkma tarifini gör
+            </button>
+          </div>
+        </div>
+
+        <div class="copy-layer copy-center-band theme-dark" data-copy-scene="3">
+          <div class="copy-block">
+            <h2 class="beat-heading">Tahin ve yer fıstığıyla serinleyen batırık</h2>
+            <p class="beat-body">
+              İnce bulgur; kavrulmuş Anamur yer fıstığı, susam, tahin ve rendelenmiş domatesle uzun uzun yoğrulur. Soğuk su ve limonla açılan bu ferah lezzet, çıtır lahana yaprağı ve salatalık eşliğinde kaşıklanır.
+            </p>
+            <button
+              type="button"
+              class="btn-cta btn-cta-marine"
+              data-open-dialog="dialog-recipes"
+              data-recipe-tab="batirik"
+            >
+              Batırık tarifini gör
+            </button>
+          </div>
+        </div>
+
+        <div class="copy-layer copy-left copy-left-veil theme-light" data-copy-scene="4">
+          <div class="copy-block">
+            <h2 class="beat-heading">Coğrafi işaretli muz ve çıtır samsıra</h2>
+            <p class="beat-body">
+              Küçük, ince kabuklu ve yoğun kokulu Anamur muzu, harnup pekmeziyle kavrulan susamlı Samsıra tatlısıyla aynı sofrada buluşur. Akdeniz'in tatlı sonu hem dalından taze hem de fıstıklı ve çıtır gelir.
+            </p>
+            <button
+              type="button"
+              class="btn-cta btn-cta-gold"
+              data-open-dialog="dialog-recipes"
+              data-recipe-tab="samsira"
+            >
+              Tatlı tarifini gör
+            </button>
+          </div>
+        </div>
+
+        <div class="copy-layer copy-finale theme-light" data-copy-scene="5">
+          <div class="copy-block">
+            <h2 class="beat-heading">Dört mevsim yaşayan Anamur sofrası</h2>
+            <p class="beat-body">
+              Torosların serin yaylalarından Akdeniz'in sıcak kıyılarına uzanan bu mutfak, her mevsim taze hasatla yeniden kurulur. Tüm yöresel tarifleri ve hasat takvimini hemen inceleyebilirsiniz.
+            </p>
+            <div class="finale-actions">
+              <button
+                type="button"
+                class="btn-cta btn-cta-gold"
+                data-open-dialog="dialog-recipes"
+                data-recipe-tab="golevez"
+              >
+                Tarif Defterini Aç
+              </button>
+              <button
+                type="button"
+                class="btn-cta btn-cta-outline-light"
+                data-open-dialog="dialog-harvest"
+              >
+                Hasat Takvimini Gör
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- DIALOG 1: ANAMUR TARİF DEFTERİ (Full interactive recipes for all 4 dishes) -->
+    <dialog id="dialog-recipes" class="sheet-dialog" aria-labelledby="recipes-title">
+      <div class="dialog-shell">
+        <div class="dialog-head">
+          <h2 id="recipes-title" class="dialog-title">Anamur Tarif Defteri</h2>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Pencereyi kapat">
+            Kapat
+          </button>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="Yöresel yemek seçimi">
+          <button type="button" role="tab" class="tab-item is-active" aria-selected="true" data-tab="golevez">
+            Gölevez Yemeği
+          </button>
+          <button type="button" role="tab" class="tab-item" aria-selected="false" data-tab="sikma">
+            Sacda Sıkma ve Börek
+          </button>
+          <button type="button" role="tab" class="tab-item" aria-selected="false" data-tab="batirik">
+            Batırık
+          </button>
+          <button type="button" role="tab" class="tab-item" aria-selected="false" data-tab="samsira">
+            Anamur Muzu ve Samsıra
+          </button>
+        </div>
+
+        <div class="dialog-body">
+          <!-- Tab 1: Gölevez -->
+          <article class="recipe-panel is-active" data-panel="golevez" role="tabpanel">
+            <div class="recipe-meta-row">
+              <span>4 kişilik</span>
+              <span>Hazırlık: 20 dk</span>
+              <span>Pişirme: 50 dk</span>
+              <span>Mevsim: Sonbahar ve Kış</span>
+            </div>
+            <p class="dialog-text">
+              Anamur ve Bozyazı'nın nemli subtropikal toprağında yetişen gölevez (kolokas), patatesi andıran ama çok daha kremamsı bir kök sebzedir. Yıkanmadan soyulup bıçakla kırarak doğranması yemeğin kıvamını korur.
+            </p>
+            <div class="recipe-columns">
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Malzemeler</h3>
+                <ul class="dialog-list">
+                  <li>750 g taze Anamur gölevezi (yıkanmadan soyulmuş)</li>
+                  <li>350 g kuşbaşı kuzu veya dana eti</li>
+                  <li>1 su bardağı haşlanmış nohut</li>
+                  <li>2 orta boy kuru soğan, 3 yemek kaşığı zeytinyağı</li>
+                  <li>1 yemek kaşığı domates salçası, 1 tatlı kaşığı biber salçası</li>
+                  <li>1 büyük sulu Anamur limonu, tuz ve pul biber</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Yapılışı</h3>
+                <ol class="dialog-list">
+                  <li>Gölevezleri temiz bir bezle silip soyun; su değdirmeden bıçağı saplayıp kırarak iri lokmalar halinde bölün.</li>
+                  <li>Kalın tabanlı veya kalaylı bakır tencerede eti suyunu salıp çekene dek kavurun, ardından zeytinyağı ve yemeklik soğanı ekleyin.</li>
+                  <li>Salçaları ekleyip kokusu çıkana kadar çevirin; gölevezleri ve haşlanmış nohutu katıp üzerini iki parmak geçecek kadar sıcak su verin.</li>
+                  <li>Kısık ateşte gölevezler yumuşayana dek yaklaşık 35 dakika pişirin. Ocaktan almadan 5 dakika önce taze limon suyunu ekleyip dinlendirin.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tab 2: Sıkma ve Börek -->
+          <article class="recipe-panel" data-panel="sikma" role="tabpanel" hidden>
+            <div class="recipe-meta-row">
+              <span>6 kişilik</span>
+              <span>Hazırlık: 25 dk</span>
+              <span>Pişirme: 20 dk</span>
+              <span>Servis: Sıcak, yayık ayranıyla</span>
+            </div>
+            <p class="dialog-text">
+              Yörük yaylalarından Anamur sahiline uzanan en hızlı ve doyurucu sofra: mayasız açılan ince yufka kızgın sacda pişer, sıcakken tereyağı ve çökelekli içle rulo yapılarak sıkma haline gelir.
+            </p>
+            <div class="recipe-columns">
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Malzemeler</h3>
+                <ul class="dialog-list">
+                  <li>4 su bardağı un, 1,5 tatlı kaşığı tuz, alabildiğince ılık su</li>
+                  <li>300 g taze keçi veya inek çökeleği</li>
+                  <li>1 bağ taze yeşil soğan ve yarım demet maydanoz</li>
+                  <li>3 yemek kaşığı köy tereyağı, 1 çay kaşığı kırmızı pul biber</li>
+                  <li>Börek için isteğe bağlı ıspanak veya haşlanmış patates harcı</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Yapılışı</h3>
+                <ol class="dialog-list">
+                  <li>Un, tuz ve suyu ele yapışmayan yumuşak bir hamur olana dek yoğurun, 15 dakika dinlendirip mandalina büyüklüğünde bezeler alın.</li>
+                  <li>Oklavayla ince yufkalar açın ve kızgın demir sacda her iki yüzünü hafifçe beneklenene kadar çevirerek pişirin.</li>
+                  <li>Sıcak yufkayı sacdan alır almaz bir yüzüne tereyağı sürün; çökelek, ince doğranmış yeşil soğan, maydanoz ve pul biberi serpin.</li>
+                  <li>Kenarlarını kıvırıp sıkıca rulo yapın. Sac böreği için ise hamuru çiğken doldurup yarım ay kapatarak sacda ağır ağır kızartın.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tab 3: Batırık -->
+          <article class="recipe-panel" data-panel="batirik" role="tabpanel" hidden>
+            <div class="recipe-meta-row">
+              <span>6 kişilik</span>
+              <span>Hazırlık: 30 dk</span>
+              <span>Pişirme: Pişirilmez</span>
+              <span>Servis: Soğuk, taze lahanayla</span>
+            </div>
+            <p class="dialog-text">
+              Mersin'in özellikle Anamur, Bozyazı, Mut ve Ermenek hattında yaz günlerinin vazgeçilmezi olan batırık, önce köfte gibi sıkılıp yenir, ardından soğuk suyla açılarak çorba gibi kaşıklanır.
+            </p>
+            <div class="recipe-columns">
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Malzemeler</h3>
+                <ul class="dialog-list">
+                  <li>2 su bardağı ince köftelik bulgur</li>
+                  <li>1 su bardağı kavrulmuş ve iri çekilmiş Anamur yer fıstığı</li>
+                  <li>Yarım su bardağı kavrulmuş susam ve 4 yemek kaşığı tahin</li>
+                  <li>3 olgun rendelenmiş domates, 1 kuru soğan, 1 yemek kaşığı salça</li>
+                  <li>2 limonun suyu, nar ekşisi, kuru fesleğen, maydanoz, taze nane</li>
+                  <li>Servis için taze beyaz lahana yaprağı, salatalık ve yeşil biber</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Yapılışı</h3>
+                <ol class="dialog-list">
+                  <li>Kavrulmuş yer fıstığı ve susamı robotta hafifçe yağını bırakana dek çekin.</li>
+                  <li>Geniş tepside ince bulguru rendelenmiş domates, ince doğranmış soğan, salça ve baharatlarla bulgur yumuşayana kadar yoğurun.</li>
+                  <li>Tahini, çekilmiş fıstık-susam karışımını, limon suyunu ve nar ekşisini ekleyip iyice özleştirin.</li>
+                  <li>İnce kıyılmış yeşillikleri katın. Bir kısmını köfte olarak ayırıp kalanını buz gibi suyla çorba kıvamına açarak servis edin.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tab 4: Anamur Muzu ve Samsıra -->
+          <article class="recipe-panel" data-panel="samsira" role="tabpanel" hidden>
+            <div class="recipe-meta-row">
+              <span>8 dilim</span>
+              <span>Hazırlık: 15 dk</span>
+              <span>Pişirme: 20 dk</span>
+              <span>Eşlikçi: Taze Anamur muzu</span>
+            </div>
+            <p class="dialog-text">
+              Coğrafi işaretli Anamur muzu, ithal muzlara göre daha küçük boyutlu, ince kabuklu ve yüksek aromalıdır. Yörenin harnup (keçiboynuzu) pekmezi ve yer fıstığıyla yapılan çıtır Samsıra tatlısı onun en yakın sofra arkadaşıdır.
+            </p>
+            <div class="recipe-columns">
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Malzemeler</h3>
+                <ul class="dialog-list">
+                  <li>2 su bardağı soyulmuş beyaz susam</li>
+                  <li>1 su bardağı kavrulmuş Anamur yer fıstığı</li>
+                  <li>1 su bardağı Anamur harnup (keçiboynuzu) pekmezi veya çiçek balı</li>
+                  <li>Yarım su bardağı toz şeker, 1 yemek kaşığı tereyağı</li>
+                  <li>Birkaç damla taze limon suyu</li>
+                  <li>Servis için olgun, beneklenmeye başlamış taze Anamur muzu</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h3 class="dialog-subhead">Yapılışı</h3>
+                <ol class="dialog-list">
+                  <li>Susamları yağsız geniş bir tavada kısık ateşte sürekli karıştırarak altın rengine dönene dek kavurun ve fıstıkları ekleyin.</li>
+                  <li>Ayrı tencerede pekmez, şeker, tereyağı ve limon suyunu koyu bal kıvamına gelip köpürene kadar yaklaşık 8 dakika kaynatın.</li>
+                  <li>Kavrulmuş susam ve yer fıstığını sıcak şerbete döküp hızlıca harmanlayın.</li>
+                  <li>Yağlanmış düz tepsiye yarım parmak kalınlığında bastırarak yayın; henüz ılıkken baklava dilimi şeklinde kesin ve taze Anamur muzuyla sunun.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- DIALOG 2: ANAMUR HASAT TAKVİMİ VE LEZZET ROTASI -->
+    <dialog id="dialog-harvest" class="sheet-dialog" aria-labelledby="harvest-title">
+      <div class="dialog-shell">
+        <div class="dialog-head">
+          <h2 id="harvest-title" class="dialog-title">Anamur Hasat Takvimi ve Lezzet Rotası</h2>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Pencereyi kapat">
+            Kapat
+          </button>
+        </div>
+
+        <div class="dialog-body">
+          <p class="dialog-text">
+            Toros Dağları'nın kuzey rüzgarlarını kestiği Anamur ovası, yıl boyunca ılık kalan mikroklimasıyla Türkiye'nin nadir subtropikal mutfak haritasını oluşturur.
+          </p>
+
+          <div class="harvest-grid">
+            <div class="harvest-item">
+              <h3 class="dialog-subhead">Kasım - Nisan: Anamur Muzu ve Gölevez</h3>
+              <p class="dialog-text">
+                Coğrafi işaretli Anamur muzunun en aromatik dönemi kış ve erken bahar aylarıdır. Aynı aylarda hasat edilen taze gölevez kökü, yerel pazarlarda topraklı haliyle satılır.
+              </p>
+            </div>
+            <div class="harvest-item">
+              <h3 class="dialog-subhead">Mayıs - Ağustos: Batırık ve Yayla Sıkması</h3>
+              <p class="dialog-text">
+                Sahilde sıcaklar yükseldiğinde soğuk batırık sofraları kurulur; Abanoz ve Kaş yaylalarına çıkan yolda odun ateşinde sac böreği ve yayık ayranı molası verilir.
+              </p>
+            </div>
+            <div class="harvest-item">
+              <h3 class="dialog-subhead">Eylül - Ekim: Yer Fıstığı ve Harnup Pekmezi</h3>
+              <p class="dialog-text">
+                Ovadan toplanan Anamur yer fıstığı kavrulur, keçiboynuzu ağaçlarından toplanan harnuplar kazanlarda kaynatılarak Samsıra tatlısı için yoğun pekmeze dönüşür.
+              </p>
+            </div>
+            <div class="harvest-item">
+              <h3 class="dialog-subhead">Uğranacak Duraklar</h3>
+              <p class="dialog-text">
+                Mamure Kalesi kıyısında gün batımı çayı, İskele mahallesinde taze balık ve batırık, Anamur Cumartesi pazarında taze çökelek, gölevez ve dalından koparılmış muz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
